@@ -245,7 +245,7 @@ function genContexte(ctx) {
   else pieges.push(...piegesConj(inf, 'imperatif', s));
   const base = {
     prompt: 'Conjugue le verbe entre parenthèses au <b>temps qui convient</b>.', phrase: phraseATrou(it.t, `<span class="trou">_____</span> <span class="infinitif">(${esc(inf)})</span>`),
-    attenduTxt: bonnes[0], questionTxt: sansCrochets(it.t, `___ (${inf})`), niv: it.niv, reponseHtml: esc(debut ? maj(bonnes[0]) : bonnes[0]),
+    attenduTxt: bonnes[0], questionTxt: sansCrochets(it.t, `___ (${inf})`), niv: Math.max(it.niv, C.niveauVerbeTemps(inf, it.temps)), reponseHtml: esc(debut ? maj(bonnes[0]) : bonnes[0]),
     explication: { ...explication(inf, it.temps, s), regle: `💡 ${esc(it.indice)}` }, coupDePouce: 'Cherche l\'indice de temps dans la phrase (hier, demain, si…, il faut que…).',
   };
   if (ctx.d === 1) {
@@ -259,7 +259,7 @@ function genContexte(ctx) {
 
 function genParticularites(ctx) {
   const parts = { cer: 5, ger: 5, eAigu: 7, eMuet: 7, yer: 7, ayer: 7, consonne: 7, double: 8, rr: 8, envoyer: 8 };
-  const verbes = C.VERBES.filter((v) => { const i = C.infoVerbe(v); return i.part && parts[i.part] <= ctx.niveau && i.niv <= ctx.niveau; });
+  const verbes = C.VERBES.filter((v) => { const i = C.infoVerbe(v); return i.part && parts[i.part] <= ctx.niveau && C.niveauVerbeTemps(v, 'present') <= ctx.niveau; });
   const inf = pickNiveau(verbes.map((v) => ({ v, niv: parts[C.infoVerbe(v).part] })), ctx).v;
   const part = C.infoVerbe(inf).part;
   const opts = {

@@ -137,7 +137,9 @@ export function niveauVerbeTemps(inf, temps) {
   const v = infoVerbe(inf);
   if (!v) return 99;
   if (temps === 'imperatif' && !imperatifExiste(inf)) return 99;
-  let n = v.niv;
+  // Primaire : seuls les verbes de l'annexe 8 sont à l'étude (cumulatif : 6e année = tout le tableau).
+  // Les autres verbes (réguliers ou à particularités) sont réservés au secondaire.
+  let n = v.annexe ? v.niv : Math.max(v.niv, 7);
   const simple = TEMPS[temps] && TEMPS[temps].aux ? TEMPS[temps].aux : temps;
   if (v.niveaux[simple]) n = Math.max(n, v.niveaux[simple]);
   if (temps === 'passeSimple' || temps === 'passeAnterieur') n = Math.max(n, 7);

@@ -27,6 +27,19 @@ ok('ppr', C.participePresent('savoir') === 'sachant' && C.participePresent('comm
 ok('pas d\'impératif pour pouvoir', F('pouvoir', 'imperatif', 1).length === 0);
 ok('élision', C.avecPronom({ txt: 'je', p: 0 }, 'aime', 'present') === "j'aime" && C.avecPronom({ txt: 'il', p: 2 }, 'aime', 'subjonctif') === "qu'il aime");
 ok('niveaux PFEQ', C.niveauVerbeTemps('aimer', 'passeSimple') === 7 && C.niveauVerbeTemps('finir', 'subjonctif') === 8 && C.niveauVerbeTemps('courir', 'futur') === 8 && C.niveauVerbeTemps('vouloir', 'present') === 6);
+// Annexe 8 : au primaire, seuls les verbes du tableau (cumulatif)
+const ANNEXE = { 5: ['avoir', 'être', 'aimer', 'manger', 'commencer', 'aller', 'dire', 'faire', 'finir', 'ouvrir', 'partir', 'tenir', 'venir'] };
+ANNEXE[6] = [...ANNEXE[5], 'devoir', 'mettre', 'pouvoir', 'prendre', 'rendre', 'savoir', 'voir', 'vouloir'];
+for (const niv of [5, 6]) for (const t of ['present', 'imparfait', 'futur', 'conditionnel', 'passeCompose', 'imperatif']) {
+  const permis = C.VERBES.filter((v) => C.niveauVerbeTemps(v, t) <= niv);
+  ok(`annexe ${niv}e ${t}`, permis.every((v) => ANNEXE[niv].includes(v)), permis.filter((v) => !ANNEXE[niv].includes(v)));
+}
+ok('6e = tout le tableau (présent)', ANNEXE[6].every((v) => C.niveauVerbeTemps(v, 'present') <= 6));
+for (let i = 0; i < 400; i++) for (const niv of [5, 6]) for (const th of ['present', 'futur', 'composes', 'imperatif', 'participes', 'auxiliaire', 'contexte', 'identifier', 'particularites']) {
+  const g = generate('m1', th, { d: 1 + (i % 3), niveau: niv });
+  const inf = (/\(([^)]+)\)/.exec(g.phrase || '') || [])[1] || (/^(\S+) ·/.exec(g.questionTxt || '') || [])[1];
+  if (inf && !ANNEXE[niv].includes(inf)) { ok(`verbe hors annexe en ${niv}e (${th})`, false, inf); break; }
+}
 // Correction
 ok('normaliser', normaliser("  J’ai   Fini. ") === "j'ai fini");
 const q = { answerType: 'text', accept: ['finirons', 'nous finirons'] };

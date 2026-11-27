@@ -102,7 +102,7 @@ Tu peux aussi y changer le niveau par défaut (`NIVEAU_PAR_DEFAUT`) et désactiv
 | 🧩 **Classes et fonctions** | Classe d'un mot · repérer tous les mots d'une classe (mots à cliquer) · sujet, prédicat, complément de phrase · trouver le sujet (mots à cliquer) · types de groupes (GN, GV, GPrép, GAdj, GAdv) · fonctions dans les groupes (CD, CI, attribut, complément du nom, modificateur) · manipulations syntaxiques | Grammaire de la phrase (PFEQ / PDA) |
 | ✏️ **Activités de mon enseignant·e** | Apparaît seulement si l'enseignant a ajouté des questions | Banque de l'enseignant |
 
-Les verbes de l'annexe 8 sont proposés au niveau prévu (ex. *devoir, mettre, pouvoir, prendre, rendre, savoir, voir, vouloir* : 6e année). Les rectifications orthographiques de 1990 sont acceptées comme variantes (*cèderai*, *je paye*).
+**Au primaire, seuls les 21 verbes de l'annexe 8** sont proposés en conjugaison, de façon cumulative : en 5e année, les verbes jusqu'à « venir »; en 6e année, tout le tableau (avec *devoir, mettre, pouvoir, prendre, rendre, savoir, voir, vouloir*). Les autres verbes (réguliers, à particularités) apparaissent au secondaire. Les rectifications orthographiques de 1990 sont acceptées comme variantes (*cèderai*, *je paye*).
 
 ### 🏅 Récompenses
 XP (10 au 1er essai, 5 au 2e, +2 en difficile, bonus de fin de série), niveaux, série de jours 🔥 et **17 badges** : Premier pas, 10 de suite, Inarrêtable, Sans faute, Constance, Assiduité, Explorateur, Centurion, Revanche, Défi relevé, **Mission accomplie**, **Agent·e spécial·e** (5 missions), **Plume légère** (50 réponses écrites sans faute), et un badge de maîtrise par module. Aucun classement entre élèves.
