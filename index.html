@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plume — Entraînement en français, 5e année à 2e secondaire</title>
+  <meta name="description" content="Séries d'exercices de français (conjugaison, accords, homophones, classes et fonctions) selon le PFEQ, avec rétroaction immédiate.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css?v=2026-11-27.1">
+</head>
+<body data-view="login">
+  <a class="saut" href="#app">Aller au contenu</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">P</span>
+      <span class="brand-text"><b id="appName">Plume</b><small id="appSub">Français — 5e année à 2e secondaire</small></span>
+    </div>
+    <div class="top-right">
+      <span class="entete-stats" id="enteteStats" hidden><span class="pastille" id="pastilleSerie" title="Jours consécutifs de pratique"></span><span class="pastille" id="pastilleNiveau"></span></span>
+      <span id="studentBadge" class="badge" hidden></span>
+      <span id="syncStatus" class="sync" role="status" aria-live="polite"></span>
+      <button class="btn-icone" id="btnLecture" aria-pressed="false" title="Lecture facilitée (texte plus grand et espacé)" aria-label="Lecture facilitée">Aa</button>
+      <button class="btn-icone" id="btnTheme" title="Mode clair / sombre">🌙</button>
+      <nav id="studentNav" class="topnav" hidden>
+        <button id="navHome" class="btn btn-ghost btn-sm">Accueil</button>
+        <button id="navDash" class="btn btn-ghost btn-sm">Mon tableau de bord</button>
+        <button id="navLogout" class="btn btn-ghost btn-sm">Changer d'élève</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><div class="card">Cette application nécessite JavaScript.</div></noscript>
+  </main>
+
+  <footer class="footer">
+    <span>Conforme au PFEQ et à la PDA — Français, langue d'enseignement (3<sup>e</sup> cycle du primaire et 1<sup>er</sup> cycle du secondaire)</span>
+    <a href="confidentialite.html" class="teacher-link">Confidentialité</a>
+    <a href="enseignant.html" class="teacher-link">Espace enseignant</a>
+  </footer>
+
+  <script type="module" src="js/app.js?v=2026-11-27.1"></script>
+</body>
+</html>
