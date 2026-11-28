@@ -140,3 +140,14 @@ Ajouts :
 ## 🧪 Tests (facultatif)
 
 Avec Node.js : `node tests/francais.test.mjs` (formes de référence, correction), `node tests/generateurs.test.mjs` (≈ 12 000 questions générées et vérifiées : bonne réponse acceptée, aucun piège égal à une bonne réponse, niveaux respectés) et `node tests/appsscript.test.cjs` (base de données, sécurité, banque, missions, Loi 25).
+
+---
+
+## 🔗 Utilisation avec le hub d'entraînement (connexion unique)
+
+Cette version peut recevoir ses élèves et ses enseignants **depuis le hub** : ils arrivent déjà connectés (jeton signé dans l'adresse, `#hub=…`), sans retaper leur NIP. L'ancienne connexion reste disponible tant que `HUB_OBLIGATOIRE` vaut `false`.
+
+* **Script** (`apps-script/Code.gs`) : identifiant d'application `HUB_APP_ID = 'plume'`; menu **🔗 Coller le secret du hub** et **🔗 Exporter les comptes pour le hub**.
+* **Site** (`js/config.js`) : `HUB_URL` (adresse du hub) et `HUB_OBLIGATOIRE`.
+* Avec le hub, les écoles, les groupes, les comptes enseignants et les NIP se gèrent dans le **hub**; ici, on garde les résultats, la progression et le contenu propre à Plume.
+* Procédure complète : **`MIGRATION.md` du dossier du hub**.
